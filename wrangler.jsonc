@@ -2,7 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
 
   "name": "personal-website",
-  "compatibility_date": "2026-04-18",
+  "compatibility_date": "2026-12-07",
   "compatibility_flags": [],
   "workers_dev": false,
 
