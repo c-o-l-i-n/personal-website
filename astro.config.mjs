@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import tailwindcss from '@tailwindcss/vite';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
@@ -19,13 +20,15 @@ export default defineConfig({
       theme: 'one-dark-pro',
       wrap: false,
     },
-    remarkPlugins: [remarkYoutubeEmbed],
-    rehypePlugins: [
-      rehypeCodeLinks,
-      [rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }],
-      rehypeSlug,
-      [rehypeAutolinkHeadings, { behavior: 'wrap' }],
-    ],
+    processor: unified({
+      remarkPlugins: [remarkYoutubeEmbed],
+      rehypePlugins: [
+        rehypeCodeLinks,
+        [rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }],
+        rehypeSlug,
+        [rehypeAutolinkHeadings, { behavior: 'wrap' }],
+      ],
+    }),
   },
 
   site: 'https://colinaw.com',
