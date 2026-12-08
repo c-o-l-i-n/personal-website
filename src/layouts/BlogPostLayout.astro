@@ -36,13 +36,10 @@ const updatedText = updatedDate && dateFormat.format(updatedDate);
     <div
       class="my-10 aspect-video w-full rounded bg-cover bg-center"
       style={`background-image: url(${thumbnail})`}
-    >
-    </div>
+    ></div>
 
     <!-- Title -->
-    <h1
-      class="font-mono text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 md:text-3xl"
-    >
+    <h1 class="font-mono text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 md:text-3xl">
       {title}
     </h1>
 
@@ -53,17 +50,15 @@ const updatedText = updatedDate && dateFormat.format(updatedDate);
         <dd>
           <time datetime={publishedDate.toISOString()}>{publishedText}</time>
         </dd>
-        {
-          updatedDate && (
-            <>
-              <dt class="sr-only">Updated</dt>
-              <dd>
-                <span aria-hidden="true">· Updated </span>
-                <time datetime={updatedDate.toISOString()}>{updatedText}</time>
-              </dd>
-            </>
-          )
-        }
+        {updatedDate && (
+          <>
+            <dt class="sr-only">Updated</dt>
+            <dd>
+              <span aria-hidden="true">· Updated </span>
+              <time datetime={updatedDate.toISOString()}>{updatedText}</time>
+            </dd>
+          </>
+        )}
       </dl>
     </div>
 
@@ -73,17 +68,15 @@ const updatedText = updatedDate && dateFormat.format(updatedDate);
     </div>
 
     <!-- Tag Pills -->
-    {
-      tags && tags.length > 0 && (
-        <div class="mt-16 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <span class="flex shrink-0 items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-sm dark:border-slate-700 dark:bg-slate-900">
-              {tag}
-            </span>
-          ))}
-        </div>
-      )
-    }
+    {tags && tags.length > 0 && (
+      <div class="mt-16 flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <span class="flex shrink-0 items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-sm dark:border-slate-700 dark:bg-slate-900">
+            {tag}
+          </span>
+        ))}
+      </div>
+    )}
     <!-- Comments -->
     <Giscus />
   </article>
