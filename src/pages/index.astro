@@ -164,35 +164,30 @@ const sideProjectRows = [
   <div class="flex flex-col gap-5">
     <!-- About Me -->
     <Card header="About Me">
-      <h3
-        class="flex flex-col justify-center text-center font-mono text-xl font-medium sm:flex-row md:justify-start md:text-left md:text-2xl"
-      >
+      <h3 class="flex flex-col justify-center text-center font-mono text-xl font-medium sm:flex-row md:justify-start md:text-left md:text-2xl">
         <span class="sm:mr-3 md:mr-4">
-          <span class="text-slate-400 dark:text-slate-500">&lcub;&lcub;</span
-          >Full-Stack<span class="text-slate-400 dark:text-slate-500"
-            >&rcub;&rcub;</span
-          >
+          <span class="text-slate-400 dark:text-slate-500">&lcub;&lcub;</span>
+          Full-Stack
+          <span class="text-slate-400 dark:text-slate-500">&rcub;&rcub;</span>
         </span>
         <span class="whitespace-nowrap">Software Engineer</span>
       </h3>
 
       <div class="flex flex-wrap gap-1">
-        {
-          skillPills.map(({ iconSrc, iconSize, text }) => (
-            <a href="#experience">
-              <span class="flex shrink-0 items-center gap-1 rounded border border-slate-200 bg-white px-1.5 py-1 text-sm dark:border-slate-700 dark:bg-slate-900">
-                <img
-                  src={iconSrc}
-                  alt=""
-                  width={iconSize ?? 16}
-                  height={iconSize ?? 16}
-                  class="h-4"
-                />
-                {text}
-              </span>
-            </a>
-          ))
-        }
+        {skillPills.map(({ iconSrc, iconSize, text }) => (
+          <a href="#experience">
+            <span class="flex shrink-0 items-center gap-1 rounded border border-slate-200 bg-white px-1.5 py-1 text-sm dark:border-slate-700 dark:bg-slate-900">
+              <img
+                src={iconSrc}
+                alt=""
+                width={iconSize ?? 16}
+                height={iconSize ?? 16}
+                class="h-4"
+              />
+              {text}
+            </span>
+          </a>
+        ))}
       </div>
 
       <p>I build full-stack TypeScript apps, from the browser to the edge.</p>
@@ -213,12 +208,12 @@ const sideProjectRows = [
 
     <!-- Experience -->
     <Card id="experience" class="bg-white dark:bg-slate-900">
-      <h2
-        class="mb-4 text-center font-mono text-xl font-medium md:text-left md:text-2xl"
-      >
-        Experience (<span id="years-of-experience" data-start={experienceStart}
-          >{yearsOfExperience}</span
-        > yrs)
+      <h2 class="mb-4 text-center font-mono text-xl font-medium md:text-left md:text-2xl">
+        Experience (
+        <span id="years-of-experience" data-start={experienceStart}>
+          {yearsOfExperience}
+        </span>{' '}
+        yrs)
       </h2>
       <script is:inline>
         {
@@ -229,136 +224,17 @@ const sideProjectRows = [
         }
       </script>
       <div>
-        {
-          workExperienceRows.map(
-            ({ jobTitle, company, companyUrl, logoSrc, dateRange }, i) => (
-              <div
-                class={`border-slate-200 py-4 md:border-b dark:border-slate-700 ${i === workExperienceRows.length - 1 ? 'border-none' : ''} ${i === 0 ? 'pt-0' : ''}`}
-              >
-                <div class="flex flex-col items-center justify-between gap-1 md:flex-row">
-                  <div class="flex w-full flex-row items-center gap-3 md:w-auto md:gap-2">
-                    <a
-                      href={companyUrl}
-                      target="_blank"
-                      aria-label={`Go to ${company} website`}
-                      class="shrink-0"
-                    >
-                      <img
-                        src={logoSrc}
-                        alt=""
-                        height="32"
-                        width="32"
-                        class="size-12 rounded-lg md:size-8 md:rounded-md"
-                      />
-                    </a>
-                    <p class="flex flex-col md:mt-0 md:flex-row md:gap-1.5">
-                      <span class="font-medium">{jobTitle}</span>
-                      <span>
-                        &commat;{' '}
-                        <a
-                          href={companyUrl}
-                          target="_blank"
-                          class="-mt-0.5 whitespace-nowrap hover:underline md:m-0"
-                          aria-label={`Go to ${company} website`}
-                        >
-                          {company}
-                        </a>
-                      </span>
-                      <span class="mt-1 inline text-sm text-slate-400 md:hidden md:text-base">
-                        {dateRange}
-                      </span>
-                    </p>
-                  </div>
-                  <p class="hidden shrink text-sm text-slate-500 md:inline md:text-base">
-                    {dateRange}
-                  </p>
-                </div>
-              </div>
-            ),
-          )
-        }
-      </div>
-    </Card>
-
-    <!-- Leadership & Mentoring -->
-    <Card id="leadership" class="bg-white dark:bg-slate-900">
-      <h2
-        class="mb-4 text-center font-mono text-xl font-medium md:text-left md:text-2xl"
-      >
-        Leadership & Mentoring
-      </h2>
-      <div>
-        {
-          leadershipRows.map(
-            ({ jobTitle, company, companyUrl, logoSrc, dateRange }, i) => (
-              <div
-                class={`border-slate-200 py-4 md:border-b dark:border-slate-700 ${i === leadershipRows.length - 1 ? 'border-none' : ''} ${i === 0 ? 'pt-0' : ''}`}
-              >
-                <div class="flex flex-col items-center justify-between gap-1 md:flex-row">
-                  <div class="flex w-full flex-row items-center gap-3 md:w-auto md:gap-2">
-                    <a
-                      href={companyUrl}
-                      target="_blank"
-                      aria-label={`Go to ${company} website`}
-                      class="shrink-0"
-                    >
-                      <img
-                        src={logoSrc}
-                        alt=""
-                        height="32"
-                        width="32"
-                        class="size-12 rounded-lg md:size-8 md:rounded-md"
-                      />
-                    </a>
-                    <p class="flex flex-col md:mt-0 md:flex-row md:gap-1.5">
-                      <span class="font-medium">{jobTitle}</span>
-                      <span>
-                        &commat;{' '}
-                        <a
-                          href={companyUrl}
-                          target="_blank"
-                          class="-mt-0.5 whitespace-nowrap hover:underline md:m-0"
-                          aria-label={`Go to ${company} website`}
-                        >
-                          {company}
-                        </a>
-                      </span>
-                      <span class="mt-1 inline text-sm text-slate-400 md:hidden md:text-base">
-                        {dateRange}
-                      </span>
-                    </p>
-                  </div>
-                  <p class="hidden shrink text-sm text-slate-500 md:inline md:text-base">
-                    {dateRange}
-                  </p>
-                </div>
-              </div>
-            ),
-          )
-        }
-      </div>
-    </Card>
-
-    <!-- Side Projects -->
-    <Card id="projects" class="bg-white dark:bg-slate-900">
-      <h2
-        class="mb-4 text-center font-mono text-xl font-medium md:text-left md:text-2xl"
-      >
-        Side Projects
-      </h2>
-      <div>
-        {
-          sideProjectRows.map(({ name, url, logoSrc, notes }, i) => (
+        {workExperienceRows.map(
+          ({ jobTitle, company, companyUrl, logoSrc, dateRange }, i) => (
             <div
-              class={`border-slate-200 py-4 md:border-b dark:border-slate-700 ${i === sideProjectRows.length - 1 ? 'border-none' : ''} ${i === 0 ? 'pt-0' : ''}`}
-              style="text-wrap: balance"
+              class={`border-slate-200 py-4 md:border-b dark:border-slate-700 ${i === workExperienceRows.length - 1 ? 'border-none' : ''} ${i === 0 ? 'pt-0' : ''}`}
             >
-              <div class="flex flex-col items-center justify-end gap-1 md:flex-row">
+              <div class="flex flex-col items-center justify-between gap-1 md:flex-row">
                 <div class="flex w-full flex-row items-center gap-3 md:w-auto md:gap-2">
                   <a
-                    href={url}
+                    href={companyUrl}
                     target="_blank"
-                    aria-label={`Go to ${name} website`}
+                    aria-label={`Go to ${company} website`}
                     class="shrink-0"
                   >
                     <img
@@ -370,26 +246,135 @@ const sideProjectRows = [
                     />
                   </a>
                   <p class="flex flex-col md:mt-0 md:flex-row md:gap-1.5">
-                    <a
-                      href={url}
-                      target="_blank"
-                      class="-mt-0.5 font-medium whitespace-nowrap hover:underline md:m-0"
-                      aria-label={`Go to ${name} website`}
-                    >
-                      {name}
-                    </a>
-                    <span class="text-sm text-slate-400 md:hidden md:text-base">
-                      {notes}
+                    <span class="font-medium">{jobTitle}</span>
+                    <span>
+                      &commat;{' '}
+                      <a
+                        href={companyUrl}
+                        target="_blank"
+                        class="-mt-0.5 whitespace-nowrap hover:underline md:m-0"
+                        aria-label={`Go to ${company} website`}
+                      >
+                        {company}
+                      </a>
+                    </span>
+                    <span class="mt-1 inline text-sm text-slate-400 md:hidden md:text-base">
+                      {dateRange}
                     </span>
                   </p>
                 </div>
-                <p class="hidden grow text-sm text-slate-500 md:block md:text-right md:text-base">
-                  {notes}
+                <p class="hidden shrink text-sm text-slate-500 md:inline md:text-base">
+                  {dateRange}
                 </p>
               </div>
             </div>
-          ))
-        }
+          ),
+        )}
+      </div>
+    </Card>
+
+    <!-- Leadership & Mentoring -->
+    <Card id="leadership" class="bg-white dark:bg-slate-900">
+      <h2 class="mb-4 text-center font-mono text-xl font-medium md:text-left md:text-2xl">
+        Leadership & Mentoring
+      </h2>
+      <div>
+        {leadershipRows.map(
+          ({ jobTitle, company, companyUrl, logoSrc, dateRange }, i) => (
+            <div
+              class={`border-slate-200 py-4 md:border-b dark:border-slate-700 ${i === leadershipRows.length - 1 ? 'border-none' : ''} ${i === 0 ? 'pt-0' : ''}`}
+            >
+              <div class="flex flex-col items-center justify-between gap-1 md:flex-row">
+                <div class="flex w-full flex-row items-center gap-3 md:w-auto md:gap-2">
+                  <a
+                    href={companyUrl}
+                    target="_blank"
+                    aria-label={`Go to ${company} website`}
+                    class="shrink-0"
+                  >
+                    <img
+                      src={logoSrc}
+                      alt=""
+                      height="32"
+                      width="32"
+                      class="size-12 rounded-lg md:size-8 md:rounded-md"
+                    />
+                  </a>
+                  <p class="flex flex-col md:mt-0 md:flex-row md:gap-1.5">
+                    <span class="font-medium">{jobTitle}</span>
+                    <span>
+                      &commat;{' '}
+                      <a
+                        href={companyUrl}
+                        target="_blank"
+                        class="-mt-0.5 whitespace-nowrap hover:underline md:m-0"
+                        aria-label={`Go to ${company} website`}
+                      >
+                        {company}
+                      </a>
+                    </span>
+                    <span class="mt-1 inline text-sm text-slate-400 md:hidden md:text-base">
+                      {dateRange}
+                    </span>
+                  </p>
+                </div>
+                <p class="hidden shrink text-sm text-slate-500 md:inline md:text-base">
+                  {dateRange}
+                </p>
+              </div>
+            </div>
+          ),
+        )}
+      </div>
+    </Card>
+
+    <!-- Side Projects -->
+    <Card id="projects" class="bg-white dark:bg-slate-900">
+      <h2 class="mb-4 text-center font-mono text-xl font-medium md:text-left md:text-2xl">
+        Side Projects
+      </h2>
+      <div>
+        {sideProjectRows.map(({ name, url, logoSrc, notes }, i) => (
+          <div
+            class={`border-slate-200 py-4 md:border-b dark:border-slate-700 ${i === sideProjectRows.length - 1 ? 'border-none' : ''} ${i === 0 ? 'pt-0' : ''}`}
+            style="text-wrap: balance"
+          >
+            <div class="flex flex-col items-center justify-end gap-1 md:flex-row">
+              <div class="flex w-full flex-row items-center gap-3 md:w-auto md:gap-2">
+                <a
+                  href={url}
+                  target="_blank"
+                  aria-label={`Go to ${name} website`}
+                  class="shrink-0"
+                >
+                  <img
+                    src={logoSrc}
+                    alt=""
+                    height="32"
+                    width="32"
+                    class="size-12 rounded-lg md:size-8 md:rounded-md"
+                  />
+                </a>
+                <p class="flex flex-col md:mt-0 md:flex-row md:gap-1.5">
+                  <a
+                    href={url}
+                    target="_blank"
+                    class="-mt-0.5 font-medium whitespace-nowrap hover:underline md:m-0"
+                    aria-label={`Go to ${name} website`}
+                  >
+                    {name}
+                  </a>
+                  <span class="text-sm text-slate-400 md:hidden md:text-base">
+                    {notes}
+                  </span>
+                </p>
+              </div>
+              <p class="hidden grow text-sm text-slate-500 md:block md:text-right md:text-base">
+                {notes}
+              </p>
+            </div>
+          </div>
+        ))}
       </div>
     </Card>
   </div>

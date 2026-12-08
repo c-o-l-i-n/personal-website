@@ -24,7 +24,10 @@ export default defineConfig({
       remarkPlugins: [remarkYoutubeEmbed],
       rehypePlugins: [
         rehypeCodeLinks,
-        [rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }],
+        [
+          rehypeExternalLinks,
+          { target: '_blank', rel: ['noopener', 'noreferrer'] },
+        ],
         rehypeSlug,
         [rehypeAutolinkHeadings, { behavior: 'wrap' }],
       ],
